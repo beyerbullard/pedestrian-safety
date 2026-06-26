@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Template – Speed Bumps on Glenville Ave</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #1a3d2b;
+      --green-mid: #2d5e42;
+      --green-light: #e8f0eb;
+      --green-accent: #4a8c63;
+      --text: #1c1c1c;
+      --text-muted: #6b7280;
+      --text-light: #9ca3af;
+      --border: #e2e8e4;
+      --bg: #f7f9f7;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 0;
+    }
+
+    /* Header banner */
+    .header {
+      background: var(--green);
+      padding: 2.5rem 2rem 2rem;
+    }
+
+    .header-inner {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .header-eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--green-accent);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-family: 'DM Serif Display', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 400;
+      color: #fff;
+      line-height: 1.2;
+      max-width: 560px;
+    }
+
+    .header-sub {
+      font-size: 15px;
+      color: rgba(255,255,255,0.65);
+      margin-top: 0.85rem;
+      max-width: 520px;
+      line-height: 1.6;
+    }
+
+    /* Main content */
+    .main {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem 5rem;
+    }
+
+    /* Steps card */
+    .steps-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .steps-title {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--green-mid);
+      margin-bottom: 0.85rem;
+    }
+
+    .steps-list {
+      list-style: none;
+      padding: 0;
+      counter-reset: steps;
+    }
+
+    .steps-list li {
+      counter-increment: steps;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      font-size: 14px;
+      color: #374151;
+      padding: 0.35rem 0;
+    }
+
+    .steps-list li::before {
+      content: counter(steps);
+      background: var(--green-light);
+      color: var(--green-mid);
+      font-size: 12px;
+      font-weight: 600;
+      min-width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Section label */
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-light);
+      margin-bottom: 0.4rem;
+    }
+
+    /* Field blocks */
+    .field-block {
+      margin-bottom: 1rem;
+    }
+
+    .field-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1.1rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .field-content {
+      flex: 1;
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.75;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .copy-btn:hover {
+      background: var(--green-light);
+      color: var(--green-mid);
+      border-color: #c0d4c8;
+    }
+
+    .copy-btn.copied {
+      background: #d1fae5;
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+
+    .field-note {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-top: 0.4rem;
+      padding-left: 0.25rem;
+    }
+
+    /* Divider */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 2rem 0;
+    }
+
+    /* Body section */
+    .body-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem 1.5rem 1.1rem;
+    }
+
+    .body-text {
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.85;
+    }
+
+    .body-text p { margin-bottom: 1.1em; }
+    .body-text p:last-child { margin-bottom: 0; }
+
+    .body-text a {
+      color: var(--green-mid);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .body-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .body-footer-note {
+      font-size: 13px;
+      color: var(--text-light);
+      font-style: italic;
+    }
+
+    /* CTA */
+    .cta-section {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .mailto-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 13px 32px;
+      border-radius: 9px;
+      text-decoration: none;
+      transition: background 0.15s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .mailto-btn:hover { background: var(--green-mid); }
+
+    .mailto-note {
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    @media (max-width: 540px) {
+      h1 { font-size: 1.5rem; }
+      .main { padding: 1.5rem 1rem 4rem; }
+      .header { padding: 2rem 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="header-inner">
+      <p class="header-eyebrow">Allston Community Action</p>
+      <h1>Support Speed Bumps on Glenville Ave</h1>
+      <p class="header-sub">Email the Boston Transportation Department and your city councilor to request pedestrian safety improvements on Glenville Ave.</p>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <div class="steps-card">
+      <p class="steps-title">How to send this email</p>
+      <ol class="steps-list">
+        <li>Copy each field below and paste it into your email client (Gmail, Outlook, etc.)</li>
+        <li>Add your name at the end of the email body</li>
+        <li>If you would like, add a personal sentence or two about why this matters to you</li>
+        <li>Hit send!</li>
+      </ol>
+    </div>
+
+    <div class="field-block">
+      <p class="section-label">To</p>
+      <div class="field-card">
+        <span class="field-content" id="to-field">frances.oliveira@boston.gov
+john.romano@boston.gov
+jennifer.roberts@boston.gov
+francis.mendozamccarthy@boston.gov
+mohammed.missouri@boston.gov</span>
+        <button class="copy-btn" onclick="copyField('to-field', this)">Copy</button>
+      </div>
+    </div>
+
+    <div class="field-block">
+      <p class="section-label">CC</p>
+      <div class="field-card">
+        <span class="field-content" id="cc-field">liz.breadon@boston.gov</span>
+        <button class="copy-btn" onclick="copyField('cc-field', this)">Copy</button>
+      </div>
+    </div>
+
+    <div class="field-block">
+      <p class="section-label">BCC</p>
+      <div class="field-card">
+        <span class="field-content" id="bcc-field">beyerbullard@gmail.com</span>
+        <button class="copy-btn" onclick="copyField('bcc-field', this)">Copy</button>
+      </div>
+      <p class="field-note">This helps us track how many emails have been sent.</p>
+    </div>
+
+    <div class="field-block">
+      <p class="section-label">Subject</p>
+      <div class="field-card">
+        <span class="field-content" id="subject-field">Speed bumps needed on Glenville Ave, Allston</span>
+        <button class="copy-btn" onclick="copyField('subject-field', this)">Copy</button>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <p class="section-label" style="margin-bottom: 0.75rem;">Body</p>
+
+    <div class="body-card">
+      <div class="body-text">
+        <p>Dear Boston Transportation Department,</p>
+        <p>I am an Allston resident emailing to request the installation of speed bumps on Glenville Ave in order to address the dangerous rate of high-speed vehicular cut-through traffic.</p>
+        <p>Glenville Ave is situated within a few densely populated residential blocks. The road is used frequently by pedestrians to access the retail and transit in the area. However, Glenville Ave is also used frequently by drivers to cut through from Harvard Ave. to both Allston St. and Brighton Ave., and thus there are high rates of high-speed vehicular cut-through traffic, especially during rush hour. Exacerbating the issue is the fact that there is parking on both sides of Glenville Ave and no crosswalks, limiting visibility for both pedestrians and drivers. This creates a very dangerous, and potentially life-threatening, situation for pedestrians attempting to cross Glenville Ave.</p>
+        <p>According to the City of Boston <a href="https://data.boston.gov/dataset/vision-zero-crash-records" target="_blank">Vision Zero Crash Records</a>, 14 crashes involving pedestrians have occurred on Glenville Ave in the last 10 years. This is an unreasonably high number considering that Glenville Ave is only 0.3 miles long and is an almost entirely residential street. In addition, on the City of Boston <a href="https://experience.arcgis.com/experience/429eb72636804cf3ba5f68fc05ac7a53" target="_blank">Vision Zero Safety Concerns Map</a>, one can see that speeding vehicles have been reported as a safety concern on Glenville Ave in prior years, further illustrating the persistent need for speed bumps to limit high-speed vehicular traffic.</p>
+        <p>As an Allston resident I request that you install speed bumps on Glenville Ave to help keep Allston residents safe and limit pedestrian accidents in the neighborhood.</p>
+        <p>Thank you,<br>[Your name]</p>
+      </div>
+      <div class="body-footer">
+        <span class="body-footer-note">✏️ Fill in your name before sending</span>
+        <button class="copy-btn" onclick="copyBody(this)">Copy body</button>
+      </div>
+    </div>
+
+    <div class="cta-section">
+      <a class="mailto-btn" id="mailto-link" href="#">
+        ✉ Open in email app
+      </a>
+      <p class="mailto-note">Opens a pre-filled draft in your default email app</p>
+    </div>
+
+  </div>
+
+  <script>
+    const plainBody = `Dear Boston Transportation Department,
+
+I am an Allston resident emailing to request the installation of speed bumps on Glenville Ave in order to address the dangerous rate of high-speed vehicular cut-through traffic.
+
+Glenville Ave is situated within a few densely populated residential blocks. The road is used frequently by pedestrians to access the retail and transit in the area. However, Glenville Ave is also used frequently by drivers to cut through from Harvard Ave. to both Allston St. and Brighton Ave., and thus there are high rates of high-speed vehicular cut-through traffic, especially during rush hour. Exacerbating the issue is the fact that there is parking on both sides of Glenville Ave and no crosswalks, limiting visibility for both pedestrians and drivers. This creates a very dangerous, and potentially life-threatening, situation for pedestrians attempting to cross Glenville Ave.
+
+According to the City of Boston Vision Zero Crash Records (https://data.boston.gov/dataset/vision-zero-crash-records), 14 crashes involving pedestrians have occurred on Glenville Ave in the last 10 years. This is an unreasonably high number considering that Glenville Ave is only 0.3 miles long and is an almost entirely residential street. In addition, on the City of Boston Vision Zero Safety Concerns Map (https://experience.arcgis.com/experience/429eb72636804cf3ba5f68fc05ac7a53), one can see that speeding vehicles have been reported as a safety concern on Glenville Ave in prior years, further illustrating the persistent need for speed bumps to limit high-speed vehicular traffic.
+
+As an Allston resident I request that you install speed bumps on Glenville Ave to help keep Allston residents safe and limit pedestrian accidents in the neighborhood.
+
+Thank you,
+[Your name]`;
+
+    function copyBody(btn) {
+      navigator.clipboard.writeText(plainBody).then(() => {
+        const orig = btn.innerHTML;
+        btn.innerHTML = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.innerHTML = orig; btn.classList.remove('copied'); }, 2000);
+      });
+    }
+
+    function copyField(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerHTML;
+        btn.innerHTML = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.innerHTML = orig; btn.classList.remove('copied'); }, 2000);
+      });
+    }
+
+    const to = ['frances.oliveira@boston.gov','john.romano@boston.gov','jennifer.roberts@boston.gov','francis.mendozamccarthy@boston.gov','mohammed.missouri@boston.gov'].join(',');
+    document.getElementById('mailto-link').href =
+      `mailto:${to}?cc=liz.breadon@boston.gov&bcc=beyerbullard@gmail.com&subject=${encodeURIComponent('Speed bumps needed on Glenville Ave, Allston')}&body=${encodeURIComponent(plainBody)}`;
+  </script>
+
+</body>
+</html>
